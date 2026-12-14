@@ -15,52 +15,61 @@ export default function CompleteMessage() {
   }, []);
 
   return (
-    <section className="grid-paper grid min-h-[70vh] place-items-center px-5 py-16">
-      <div className="w-full max-w-lg rounded-[28px] border border-line bg-white p-8 text-center shadow-[0_30px_60px_-40px_rgb(14_27_54/0.35)] md:p-12">
-        <svg viewBox="0 0 64 64" className="mx-auto size-16" aria-hidden="true">
-          <circle cx="32" cy="32" r="32" fill="#1b2f5c" />
-          <path
-            d="M20 33l8 8 16-17"
-            stroke="#f2c14e"
-            strokeWidth="4"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="[stroke-dasharray:40] [stroke-dashoffset:40] animate-[check_0.6s_ease-out_0.2s_forwards]"
-          />
-        </svg>
+    <section className="container-x grid min-h-[72vh] place-items-center py-16">
+      <div className="w-full max-w-xl text-center">
+        <div className="relative mx-auto size-20">
+          <span className="absolute inset-0 animate-ping rounded-full bg-blue/20 [animation-iteration-count:2]" aria-hidden="true" />
+          <svg viewBox="0 0 80 80" className="relative size-20" aria-hidden="true">
+            <circle cx="40" cy="40" r="40" fill="#2f5bea" />
+            <path
+              d="M25 41l10 10 20-22"
+              stroke="#fff"
+              strokeWidth="5"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="[stroke-dasharray:48] [stroke-dashoffset:48] animate-[check_0.6s_ease-out_0.25s_forwards]"
+            />
+          </svg>
+        </div>
         <style>{`@keyframes check { to { stroke-dashoffset: 0; } }`}</style>
 
-        <h1 className="mt-7 text-3xl font-bold tracking-tight">상담 신청이 접수됐어요</h1>
-        <p className="mt-3 leading-relaxed text-muted">
+        <h1 className="mt-8 text-[2rem] font-bold tracking-tight md:text-[2.5rem]">상담 신청이 접수됐어요</h1>
+        <p className="mt-4 text-lg leading-relaxed text-muted">
           {info ? (
             <>
               <strong className="font-semibold text-ink">{info.name}</strong>님({info.grade})의 신청을 받았습니다.
               <br />
             </>
           ) : null}
-          영업일 기준 하루 안에 담당 강사가 전화드립니다.
+          영업일 기준 하루 안에 담당 강사가 전화드릴게요.
         </p>
 
-        <dl className="mt-8 divide-y divide-line rounded-2xl bg-fog px-5 text-left text-[15px]">
-          <div className="flex justify-between gap-4 py-3.5">
-            <dt className="text-muted">다음 단계</dt>
-            <dd className="font-medium">진단 평가 일정 안내</dd>
-          </div>
-          <div className="flex justify-between gap-4 py-3.5">
-            <dt className="text-muted">문의 전화</dt>
-            <dd className="tnum font-medium">{brand.phone}</dd>
-          </div>
-        </dl>
+        <ol className="mt-10 grid gap-3 text-left sm:grid-cols-3">
+          {[
+            ["접수 완료", "지금", true],
+            ["담당 강사 연락", "1일 이내", false],
+            ["진단 평가", "토요일 11시", false],
+          ].map(([t, d, done], i) => (
+            <li key={t as string} className={`rounded-2xl p-5 ${done ? "bg-ink text-white" : "bg-surface"}`}>
+              <span className={`tnum text-xs font-bold ${done ? "text-[#8fb0ff]" : "text-blue"}`}>STEP {i + 1}</span>
+              <p className="mt-1 font-bold">{t}</p>
+              <p className={`mt-0.5 text-sm ${done ? "text-white/65" : "text-muted"}`}>{d}</p>
+            </li>
+          ))}
+        </ol>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href="/" className="flex-1 rounded-full bg-navy py-3.5 font-semibold text-white hover:bg-ink">
+        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/" className="rounded-full bg-ink px-8 py-4 font-semibold text-white hover:bg-navy">
             홈으로 가기
           </Link>
-          <Link href="/classes" className="flex-1 rounded-full border border-line py-3.5 font-semibold hover:border-navy">
-            시간표 보기
+          <Link href="/classes#timetable" className="rounded-full border border-line px-8 py-4 font-semibold hover:border-ink">
+            시간표 미리 보기
           </Link>
         </div>
+        <p className="tnum mt-8 text-sm text-muted">
+          급한 문의는 {brand.phone}
+        </p>
       </div>
     </section>
   );

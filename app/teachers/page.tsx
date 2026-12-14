@@ -1,54 +1,100 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
-import TeacherAvatar from "@/components/TeacherAvatar";
 import ConsultCta from "@/components/ConsultCta";
+import { TeacherMonogram } from "@/components/TeacherCard";
+import { SectionHead } from "@/components/Section";
 import { photos, teachers } from "@/lib/data";
 
 export const metadata: Metadata = { title: "강사 소개" };
 
-const hair: ("short" | "long")[] = ["long", "short", "long", "short"];
+const principles = [
+  { title: "담임제", body: "한 반을 개강부터 시험까지 한 강사가 맡아 학생의 노트와 성적 흐름을 끝까지 봅니다." },
+  { title: "주간 강사 회의", body: "매주 금요일, 반별 진도와 클리닉 대상 학생을 강사진이 함께 점검합니다." },
+  { title: "학부모 소통", body: "월간 리포트 외에도 시험 전후로 담당 강사가 직접 연락드립니다." },
+];
 
 export default function TeachersPage() {
   return (
     <>
       <PageHeader
+        crumb="강사 소개"
         title="강사 소개"
         description="학년별 전담 강사가 한 반을 처음부터 끝까지 맡습니다. 담임처럼 학생의 노트와 성적 흐름을 함께 봅니다."
-        photo={photos.board}
+        photo={photos.integral}
       />
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <ul className="grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="container-x py-16 md:py-24">
+        <div className="space-y-6">
           {teachers.map((t, i) => (
-            <li key={t.name}>
-              <article>
-                <div className="aspect-[12/13] overflow-hidden rounded-2xl">
-                  <TeacherAvatar hue={t.hue} index={i} hair={hair[i]} />
-                </div>
-                <p className="mt-5 text-sm font-semibold text-navy-soft">{t.role}</p>
-                <h2 className="mt-1 text-2xl font-bold tracking-tight">{t.name}</h2>
-                <p className="mt-1 text-[15px] text-muted">{t.grades}</p>
-                <blockquote className="mt-5 border-l-2 border-pencil pl-3.5 text-[15px] font-medium leading-relaxed">
-                  {t.quote}
-                </blockquote>
-                <ul className="mt-5 space-y-1.5 border-t border-line pt-5 text-sm text-muted">
-                  {t.career.map((c) => (
-                    <li key={c} className="flex gap-2">
-                      <span className="mt-2 size-1 shrink-0 rounded-full bg-muted" aria-hidden="true" />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </li>
+            <article
+              key={t.name}
+              className="grid gap-8 rounded-[32px] border border-line p-5 md:grid-cols-[17rem_1fr] md:gap-12 md:p-6 md:pr-10"
+            >
+              <div className="max-w-[17rem]">
+                <TeacherMonogram teacher={t} index={i} />
+              </div>
+              <div className="flex flex-col py-2 md:py-4">
+                <p className="text-sm font-semibold text-blue">{t.role}</p>
+                <h2 className="mt-1 text-3xl font-bold tracking-tight">{t.name}</h2>
+                <blockquote className="mt-5 text-xl font-medium leading-snug text-ink md:text-2xl">“{t.quote}”</blockquote>
+
+                <dl className="mt-8 grid gap-6 border-t border-line pt-6 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-[13px] font-semibold text-subtle">담당 과목</dt>
+                    <dd className="mt-2 flex flex-wrap gap-1.5">
+                      {t.subjects.map((s) => (
+                        <span key={s} className="rounded-full bg-sky px-2.5 py-1 text-[13px] font-semibold text-blue">
+                          {s}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] font-semibold text-subtle">담당 반</dt>
+                    <dd className="mt-2 space-y-1 text-[15px] font-medium">
+                      {t.classes.map((c) => (
+                        <p key={c}>{c}</p>
+                      ))}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[13px] font-semibold text-subtle">약력</dt>
+                    <dd className="mt-2 space-y-1 text-[15px] text-muted">
+                      {t.career.map((c) => (
+                        <p key={c}>{c}</p>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </article>
           ))}
-        </ul>
-        <p className="mt-14 text-sm text-muted">
-          강사 이름과 경력은 포트폴리오용 가상 정보이며, 얼굴은 일러스트로 대신했습니다.
-        </p>
+        </div>
       </section>
 
-      <ConsultCta />
+      <section className="bg-surface py-20 md:py-28">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHead title="강사진은 이렇게 일합니다" description="강사 한 명의 실력보다, 같은 기준으로 모든 반을 운영하는 것이 더 중요하다고 생각합니다." />
+            <ul className="mt-10 space-y-3">
+              {principles.map((p) => (
+                <li key={p.title} className="rounded-[22px] bg-white p-6 shadow-soft">
+                  <p className="text-lg font-bold">{p.title}</p>
+                  <p className="mt-1.5 leading-relaxed text-muted">{p.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px]">
+            <Image src={photos.writing.src} alt={photos.writing.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <div className="pt-20 md:pt-28">
+        <ConsultCta />
+      </div>
     </>
   );
 }

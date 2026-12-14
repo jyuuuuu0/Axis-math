@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
+import { brand } from "@/lib/data";
 
 export const nav = [
   { href: "/teachers", label: "강사 소개" },
@@ -14,16 +15,21 @@ export const nav = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [menuTop, setMenuTop] = useState(64);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuTop, setMenuTop] = useState(72);
   const headerRef = useRef<HTMLElement>(null);
 
-  // 페이지가 바뀌면 메뉴 닫기
   useEffect(() => setOpen(false), [pathname]);
 
-  // 메뉴가 열려 있으면 뒤 화면 스크롤을 막고, Esc로 닫기
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
-    // 상단 안내 띠 때문에 헤더 위치가 달라지므로, 열 때 헤더 아래 위치를 잽니다
     if (headerRef.current) setMenuTop(headerRef.current.getBoundingClientRect().bottom);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -35,104 +41,96 @@ export default function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
 
   return (
     <>
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-        <Logo />
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 bg-white/85 backdrop-blur-xl transition-shadow duration-300 ${
+          scrolled || open ? "shadow-[0_1px_0_var(--color-line)]" : ""
+        }`}
+      >
+        <div className="container-x flex h-[72px] items-center justify-between">
+          <Logo />
 
-        <nav aria-label="주요 메뉴" className="hidden md:block">
-          <ul className="flex items-center gap-1">
-            {nav.map((item) => (
-              <li key={item.href}>
+          <nav aria-label="주요 메뉴" className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className="relative rounded-lg px-4 py-2 text-[15px] font-medium text-muted transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                  >
+                    {item.label}
+                    {isActive(item.href) && (
+                      <span className="absolute inset-x-4 -bottom-[17px] h-0.5 rounded-full bg-blue" aria-hidden="true" />
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="hidden items-center gap-5 md:flex">
+            <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="tnum text-[15px] font-semibold text-ink">
+              {brand.phone}
+            </a>
+            <Link
+              href="/consult"
+              className="rounded-full bg-ink px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy"
+            >
+              상담 신청
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            className="-mr-2 grid size-11 place-items-center rounded-lg md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="relative block h-3.5 w-[22px]" aria-hidden="true">
+              <span className={`absolute left-0 h-[2px] w-full rounded bg-ink transition-all duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 top-1.5 h-[2px] w-full rounded bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
+              <span className={`absolute left-0 h-[2px] w-full rounded bg-ink transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+            </span>
+          </button>
+        </div>
+      </header>
+
+      {/* header의 backdrop-filter 밖에 두어야 fixed가 화면 기준으로 잡힙니다 */}
+      <div id="mobile-menu" hidden={!open} style={{ top: menuTop }} className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-white md:hidden">
+        <nav aria-label="모바일 메뉴" className="flex min-h-full flex-col px-5 pb-10 pt-2">
+          <ul>
+            {[{ href: "/", label: "홈" }, ...nav, { href: "/consult", label: "상담 신청" }].map((item) => (
+              <li key={item.href} className="border-b border-line">
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`rounded-md px-3.5 py-2 text-[15px] transition-colors ${
-                    isActive(item.href)
-                      ? "font-semibold text-ink"
-                      : "text-muted hover:text-ink"
-                  }`}
+                  className="flex items-center justify-between py-5 text-[22px] font-bold tracking-tight aria-[current=page]:text-blue"
                 >
                   {item.label}
-                </Link>
-              </li>
-            ))}
-            <li className="ml-3">
-              <Link
-                href="/consult"
-                className="rounded-full bg-navy px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-ink"
-              >
-                상담 신청
-              </Link>
-            </li>
-          </ul>
-        </nav>
-
-        <button
-          type="button"
-          className="-mr-2 grid size-11 place-items-center rounded-md md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="relative block h-3.5 w-5" aria-hidden="true">
-            <span
-              className={`absolute left-0 h-0.5 w-5 bg-ink transition-transform duration-300 ${
-                open ? "top-1.5 rotate-45" : "top-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-1.5 h-0.5 w-5 bg-ink transition-opacity duration-200 ${
-                open ? "opacity-0" : ""
-              }`}
-            />
-            <span
-              className={`absolute left-0 h-0.5 w-5 bg-ink transition-transform duration-300 ${
-                open ? "top-1.5 -rotate-45" : "top-3"
-              }`}
-            />
-          </span>
-        </button>
-      </div>
-    </header>
-
-      {/* 모바일 메뉴 — header의 backdrop-filter 밖에 두어야 fixed가 화면 기준으로 잡힙니다 */}
-      <div
-        id="mobile-menu"
-        hidden={!open}
-        style={{ top: menuTop }}
-        className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-white md:hidden"
-      >
-        <nav aria-label="모바일 메뉴" className="grid-paper flex min-h-full flex-col px-5 pb-10 pt-4">
-          <ul className="divide-y divide-line border-b border-line">
-            {[{ href: "/", label: "홈" }, ...nav].map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={item.href === "/" ? (pathname === "/" ? "page" : undefined) : isActive(item.href) ? "page" : undefined}
-                  className="flex items-center justify-between py-5 text-2xl font-bold tracking-tight aria-[current=page]:text-navy-soft"
-                >
-                  {item.label}
-                  <svg viewBox="0 0 20 20" className="size-5 text-muted" aria-hidden="true">
-                    <path d="M7 4l6 6-6 6" stroke="currentColor" strokeWidth="1.8" fill="none" />
+                  <svg viewBox="0 0 20 20" className="size-5 text-subtle" aria-hidden="true">
+                    <path d="M7 4l6 6-6 6" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
                   </svg>
                 </Link>
               </li>
             ))}
           </ul>
-          <Link
-            href="/consult"
-            className="mt-8 rounded-full bg-navy py-4 text-center text-lg font-semibold text-white"
-          >
-            상담 신청하기
-          </Link>
-          <p className="mt-4 text-center text-sm text-muted">
-            전화 상담 <a href="tel:0620000000" className="font-semibold text-ink tnum">062-000-0000</a>
-          </p>
+          <div className="mt-auto rounded-2xl bg-surface p-5">
+            <p className="text-sm text-muted">전화 상담</p>
+            <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="tnum mt-1 block text-2xl font-bold">
+              {brand.phone}
+            </a>
+            <p className="mt-1 text-sm text-muted">{brand.hours}</p>
+            <Link href="/consult" className="mt-5 block rounded-full bg-ink py-4 text-center font-semibold text-white">
+              온라인 상담 신청하기
+            </Link>
+          </div>
         </nav>
       </div>
     </>

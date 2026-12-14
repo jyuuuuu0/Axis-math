@@ -9,7 +9,7 @@ import { gradeOptions } from "@/lib/data";
 import { submitConsult } from "@/app/consult/actions";
 
 const inputBase =
-  "w-full rounded-xl border bg-white px-4 py-3.5 text-[16px] outline-none transition-colors placeholder:text-[#9aa6b8] focus:border-navy focus:ring-4 focus:ring-navy/10";
+  "w-full rounded-2xl border bg-surface px-4 py-3.5 text-[16px] outline-none transition-colors placeholder:text-subtle focus:border-blue focus:bg-white focus:ring-4 focus:ring-blue/10";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -60,7 +60,7 @@ export default function ConsultForm() {
     router.push("/consult/complete");
   };
 
-  const border = (has: boolean) => (has ? "border-[#e0a19c] bg-[#fffafa]" : "border-line");
+  const border = (has: boolean) => (has ? "border-[#e0a19c] bg-[#fffafa]" : "border-transparent");
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
@@ -113,7 +113,7 @@ export default function ConsultForm() {
           {gradeOptions.map((g) => (
             <label key={g} className="relative">
               <input type="radio" value={g} className="peer sr-only" {...register("grade")} />
-              <span className="block cursor-pointer rounded-xl border border-line bg-white py-3 text-center text-[15px] font-medium transition-colors hover:border-navy peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-navy/20">
+              <span className="block cursor-pointer rounded-2xl border border-transparent bg-surface py-3 text-center text-[15px] font-semibold text-muted transition-colors hover:border-line peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-blue/20">
                 {g}
               </span>
             </label>
@@ -143,11 +143,11 @@ export default function ConsultForm() {
         <FieldError id="message-error" message={errors.message?.message} />
       </div>
 
-      <div className="rounded-xl bg-fog p-5">
+      <div className="rounded-2xl border border-line p-5">
         <label className="flex cursor-pointer items-start gap-3">
           <input
             type="checkbox"
-            className="mt-0.5 size-5 shrink-0 accent-[#1b2f5c]"
+            className="mt-0.5 size-5 shrink-0 accent-[#0a1a3f]"
             aria-describedby="agree-detail"
             {...register("agree")}
           />
@@ -160,7 +160,7 @@ export default function ConsultForm() {
       </div>
 
       {serverError && (
-        <p role="alert" className="rounded-xl border border-[#e0a19c] bg-[#fff5f4] p-4 text-[15px] font-medium text-[#a52b25]">
+        <p role="alert" className="rounded-2xl border border-[#e0a19c] bg-[#fff5f4] p-4 text-[15px] font-medium text-[#a52b25]">
           {serverError}
         </p>
       )}
@@ -168,7 +168,7 @@ export default function ConsultForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="flex w-full items-center justify-center gap-2.5 rounded-full bg-navy py-4 text-lg font-semibold text-white transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-70"
+        className="flex w-full items-center justify-center gap-2.5 rounded-full bg-ink py-4 text-lg font-semibold text-white transition-colors hover:bg-navy disabled:cursor-wait disabled:opacity-70"
       >
         {isSubmitting && (
           <span className="size-5 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />
