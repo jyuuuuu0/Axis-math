@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+
+  --color-ink: #0e1b36;
+  --color-navy: #1b2f5c;
+  --color-navy-soft: #2f4c86;
+  --color-fog: #f2f5f9;
+  --color-line: #dce3ec;
+  --color-muted: #5b6b85;
+  --color-pencil: #f2c14e;
+  --color-pencil-soft: #fdf3d8;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-feature-settings: "tnum" 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy-soft);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-pencil-soft);
+  }
+}
+
+@layer components {
+  /* 모눈종이 배경 — 수학 노트의 질감 */
+  .grid-paper {
+    background-color: #fff;
+    background-image:
+      linear-gradient(to right, rgb(27 47 92 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(27 47 92 / 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .grid-paper-dark {
+    background-color: var(--color-ink);
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  /* 눈금이 있는 축선 */
+  .axis-rule {
+    height: 9px;
+    background:
+      linear-gradient(var(--color-navy), var(--color-navy)) left 4px / 100% 1px no-repeat,
+      repeating-linear-gradient(to right, var(--color-navy) 0 1px, transparent 1px 28px) left top / 100% 9px no-repeat;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes draw-axis {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.animate-axis {
+  animation: draw-axis 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
