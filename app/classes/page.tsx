@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import ConsultCta from "@/components/ConsultCta";
 import Timetable from "@/components/Timetable";
 import Faq from "@/components/Faq";
 import { SectionHead } from "@/components/Section";
 import { courses, photos } from "@/lib/data";
+import Reveal from "@/components/motion/Reveal";
+import { BookMarked, BookOpen, Clock, GraduationCap, Target } from "lucide-react";
 
 export const metadata: Metadata = { title: "수업 안내" };
 
-const coursePhotos = [photos.student, photos.focus, photos.pencil, photos.equations];
+const courseIcons = [BookOpen, BookMarked, Target, GraduationCap];
 
 export default function ClassesPage() {
   return (
@@ -45,30 +46,29 @@ export default function ClassesPage() {
       {/* 커리큘럼 */}
       <section className="container-x py-14 md:py-20">
         <div className="space-y-6">
-          {courses.map((c, i) => (
-            <article
+          {courses.map((c, i) => {
+            const Icon = courseIcons[i];
+            return (
+            <Reveal
               key={c.id}
-              id={c.id}
-              className="grid scroll-mt-28 overflow-hidden rounded-[32px] border border-line bg-white md:grid-cols-[0.8fr_1.2fr]"
+              as="article"
+              className="grid scroll-mt-28 overflow-hidden rounded-[32px] border border-line bg-white md:grid-cols-[0.62fr_1.38fr]"
             >
-              <div className="relative min-h-56 md:min-h-full">
-                <Image src={coursePhotos[i].src} alt={coursePhotos[i].alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
-                <span
-                  className={`absolute left-5 top-5 rounded-full px-3 py-1 text-xs font-semibold ${
-                    c.level === "고등부" ? "bg-ink text-white" : "bg-white text-blue"
-                  }`}
-                >
-                  {c.level} · {c.grade}
-                </span>
+              <div id={c.id} className={`relative isolate flex min-h-52 flex-col justify-between overflow-hidden p-7 text-white ${c.level === "고등부" ? "bg-ink" : "bg-navy"}`}>
+                <Icon className="absolute -bottom-8 -right-8 -z-10 size-48 text-white/[0.07]" strokeWidth={1.2} />
+                <span className="w-fit rounded-full bg-white/12 px-3 py-1 text-xs font-semibold">{c.level}</span>
+                <div>
+                  <span className="grid size-14 place-items-center rounded-2xl bg-white/10 backdrop-blur">
+                    <Icon className="size-7" strokeWidth={1.8} />
+                  </span>
+                  <p className="tnum mt-5 text-3xl font-bold tracking-tight">{c.grade}</p>
+                </div>
               </div>
               <div className="p-7 md:p-10">
                 <h2 className="text-[1.75rem] font-bold tracking-tight">{c.title}</h2>
                 <p className="mt-3 text-[17px] leading-relaxed text-muted">{c.goal}</p>
                 <p className="tnum mt-5 inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-semibold">
-                  <svg viewBox="0 0 16 16" className="size-4 text-blue" aria-hidden="true" fill="none">
-                    <circle cx="8" cy="8" r="6.2" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M8 4.8V8l2.2 1.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
+                  <Clock className="size-4 text-blue" />
                   {c.schedule}
                 </p>
                 <ol className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -81,8 +81,9 @@ export default function ClassesPage() {
                   ))}
                 </ol>
               </div>
-            </article>
-          ))}
+            </Reveal>
+            );
+          })}
         </div>
       </section>
 

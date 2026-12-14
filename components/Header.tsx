@@ -41,18 +41,21 @@ export default function Header() {
     };
   }, [open]);
 
+  // 홈 첫 화면(어두운 히어로) 위에서는 헤더도 어둡게
+  const dark = pathname === "/" && !scrolled && !open;
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
 
   return (
     <>
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 bg-white/85 backdrop-blur-xl transition-shadow duration-300 ${
-          scrolled || open ? "shadow-[0_1px_0_var(--color-line)]" : ""
-        }`}
+        className={`sticky top-0 z-50 backdrop-blur-xl transition-colors duration-300 ${
+          dark ? "bg-ink text-white" : "bg-white/85 text-ink"
+        } ${scrolled || open ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}
       >
         <div className="container-x flex h-[72px] items-center justify-between">
-          <Logo />
+          <Logo tone={dark ? "light" : "dark"} />
 
           <nav aria-label="주요 메뉴" className="hidden md:block">
             <ul className="flex items-center gap-1">
@@ -61,7 +64,7 @@ export default function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className="relative rounded-lg px-4 py-2 text-[15px] font-medium text-muted transition-colors hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                    className={`relative rounded-lg px-4 py-2 text-[15px] font-medium transition-colors aria-[current=page]:font-semibold ${dark ? "text-white/70 hover:text-white" : "text-muted hover:text-ink aria-[current=page]:text-ink"}`}
                   >
                     {item.label}
                     {isActive(item.href) && (
@@ -74,12 +77,14 @@ export default function Header() {
           </nav>
 
           <div className="hidden items-center gap-5 md:flex">
-            <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="tnum text-[15px] font-semibold text-ink">
+            <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="tnum text-[15px] font-semibold">
               {brand.phone}
             </a>
             <Link
               href="/consult"
-              className="rounded-full bg-ink px-5 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy"
+              className={`rounded-full px-5 py-2.5 text-[15px] font-semibold transition-colors ${
+                dark ? "bg-white text-ink hover:bg-sky" : "bg-ink text-white hover:bg-navy"
+              }`}
             >
               상담 신청
             </Link>
@@ -94,9 +99,9 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
           >
             <span className="relative block h-3.5 w-[22px]" aria-hidden="true">
-              <span className={`absolute left-0 h-[2px] w-full rounded bg-ink transition-all duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 top-1.5 h-[2px] w-full rounded bg-ink transition-opacity ${open ? "opacity-0" : ""}`} />
-              <span className={`absolute left-0 h-[2px] w-full rounded bg-ink transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+              <span className={`absolute left-0 h-[2px] w-full rounded bg-current transition-all duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+              <span className={`absolute left-0 top-1.5 h-[2px] w-full rounded bg-current transition-opacity ${open ? "opacity-0" : ""}`} />
+              <span className={`absolute left-0 h-[2px] w-full rounded bg-current transition-all duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
             </span>
           </button>
         </div>

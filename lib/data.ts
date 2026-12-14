@@ -94,23 +94,47 @@ export const photos = {
 
 export type Photo = { src: string; alt: string; credit?: string };
 
-export const strengths = [
+// 강사 프로필 사진 — Unsplash License. 가상 강사이므로 실제 운영 시에는 본인 사진으로 교체하세요.
+export const teacherPhotos = {
+  han: {
+    src: u("1664382951821-8151535191e5"),
+    alt: "안경을 쓴 한서진 강사 프로필",
+    credit: "https://unsplash.com/photos/a-woman-wearing-glasses-Qk5kmiXJjYE",
+  },
+  park: {
+    src: u("1544168190-79c17527004f"),
+    alt: "데님 셔츠를 입은 박도윤 강사 프로필",
+    credit: "https://unsplash.com/photos/man-in-denim-shirt-at-desk-WC7KIHo13Fc",
+  },
+  lee: {
+    src: u("1758600587839-56ba05596c69"),
+    alt: "흰 셔츠를 입은 이하은 강사 프로필",
+    credit: "https://unsplash.com/photos/a-woman-with-glasses-smiles-against-a-gray-background-s3aDHKxHZSc",
+  },
+  jung: {
+    src: u("1579420593648-0deba81fd762"),
+    alt: "파란 셔츠를 입은 정우현 강사 프로필",
+    credit: "https://unsplash.com/photos/man-in-blue-button-up-shirt-smiling-jIM8kVsFKlM",
+  },
+} as const;
+
+export const strengths: { title: string; body: string; icon: "notebook" | "calendar" | "chart"; meta: string }[] = [
   {
     title: "한 반 8명, 노트까지 보는 수업",
     body: "정원을 8명으로 묶었습니다. 수업 마지막 10분은 강사가 한 명씩 풀이 노트를 확인하고 코멘트를 남깁니다.",
-    photo: photos.writing,
+    icon: "notebook",
     meta: "정원 8명",
   },
   {
     title: "틀린 문제는 토요일에 다시",
     body: "그 주에 틀린 문제는 토요 클리닉에서 다시 풉니다. 틀린 이유를 말로 설명할 수 있어야 통과입니다.",
-    photo: photos.pencil,
+    icon: "calendar",
     meta: "주 1회 클리닉",
   },
   {
     title: "매달 숫자로 받는 리포트",
     body: "단원별 정답률, 과제 제출률, 강사 코멘트를 매달 정리해 학부모님께 보내드립니다.",
-    photo: photos.equations,
+    icon: "chart",
     meta: "월 1회 리포트",
   },
 ];
@@ -148,6 +172,7 @@ export const sampleReport = {
 
 export type Teacher = {
   name: string;
+  photo: Photo;
   role: string;
   grades: string;
   subjects: string[];
@@ -159,6 +184,7 @@ export type Teacher = {
 export const teachers: Teacher[] = [
   {
     name: "한서진",
+    photo: teacherPhotos.han,
     role: "대표 강사",
     grades: "고2–고3",
     subjects: ["수학Ⅰ", "수학Ⅱ", "미적분"],
@@ -168,6 +194,7 @@ export const teachers: Teacher[] = [
   },
   {
     name: "박도윤",
+    photo: teacherPhotos.park,
     role: "고등부 강사",
     grades: "고1",
     subjects: ["공통수학1", "공통수학2"],
@@ -177,6 +204,7 @@ export const teachers: Teacher[] = [
   },
   {
     name: "이하은",
+    photo: teacherPhotos.lee,
     role: "중등부 강사",
     grades: "중1–중3",
     subjects: ["중등 수학", "서술형"],
@@ -186,6 +214,7 @@ export const teachers: Teacher[] = [
   },
   {
     name: "정우현",
+    photo: teacherPhotos.jung,
     role: "클리닉 담당",
     grades: "전 학년",
     subjects: ["오답 클리닉", "1:1 질문"],

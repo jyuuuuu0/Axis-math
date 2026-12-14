@@ -73,3 +73,14 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 과목 띠 무한 스크롤 */
+@keyframes marquee {
+  to { transform: translateX(calc(-50% - 0.375rem)); }
+}
+.marquee { animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}

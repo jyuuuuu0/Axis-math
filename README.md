@@ -16,11 +16,12 @@
 
 ## 기술
 
-Next.js 15 (App Router, Server Actions) · Tailwind CSS v4 · React Hook Form + Zod · Supabase · Resend · Vercel
+Next.js 15 (App Router, Server Actions) · Tailwind CSS v4 · Motion(애니메이션) · Lucide 아이콘 · React Hook Form + Zod · Supabase · Resend · Vercel
 
 - **입력값 검사**: 같은 Zod 스키마(`lib/schema.ts`)를 브라우저와 서버에서 모두 사용합니다. 휴대폰 번호는 입력하면서 자동으로 하이픈이 들어갑니다.
 - **저장 → 알림 순서**: 신청을 먼저 Supabase에 저장하고, 저장에 성공하면 메일(Resend)과 디스코드/슬랙 웹훅으로 알림을 보냅니다. 알림이 실패해도 신청은 사라지지 않습니다.
 - **데모 모드**: 환경변수가 없으면 공지는 `data/notices.json`에서 읽고, 상담 신청은 서버 로그에만 남깁니다. 설정 없이 바로 실행해 볼 수 있어요.
+- **애니메이션**: 첫 화면은 좌표축이 그려지고 이차함수 그래프 위로 접선이 움직이는 SVG 애니메이션, 스크롤 시 섹션 등장·숫자 카운트업·리포트 막대 채우기. 운영체제의 '동작 줄이기' 설정을 켜면 모두 멈춥니다.
 - **접근성**: 키보드 포커스 표시, 본문 바로가기, 오류 메시지 `aria-describedby` 연결, 모바일 메뉴 Esc로 닫기, 모션 줄이기 설정 존중.
 
 ## 실행
@@ -53,6 +54,6 @@ GitHub에 올린 뒤 Vercel에서 Import → Environment Variables에 `.env.loca
 
 ## 사진 출처
 
-모든 사진은 [Unsplash License](https://unsplash.com/license)(무료 상업적 이용 가능, 출처 표기 의무 없음) 사진이며, 원본 링크는 `lib/data.ts`의 `photos`에 함께 적어 두었습니다. 강사는 실존 인물 사진 대신 이름 첫 글자로 만든 프로필을 사용했습니다.
+모든 사진은 [Unsplash License](https://unsplash.com/license)(무료 상업적 이용 가능, 출처 표기 의무 없음) 사진이며, 원본 링크는 `lib/data.ts`의 `photos`에 함께 적어 두었습니다. 강사 프로필 사진도 Unsplash 사진이며 가상 강사에 임시로 쓴 것입니다. 실제 학원에 납품할 때는 강사 본인 사진으로 꼭 바꿔 주세요.
 
 로고(`public/logo.svg`)는 'A'의 두 획을 좌표평면의 직선으로, 가로획을 x축 화살표로 표현한 자체 제작 심볼이며 배경이 없는 SVG입니다.

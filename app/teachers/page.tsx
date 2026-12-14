@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import ConsultCta from "@/components/ConsultCta";
-import { TeacherMonogram } from "@/components/TeacherCard";
+import { TeacherPhoto } from "@/components/TeacherCard";
+import Reveal from "@/components/motion/Reveal";
+import { CalendarCheck, MessageCircle, UserCheck } from "lucide-react";
 import { SectionHead } from "@/components/Section";
 import { photos, teachers } from "@/lib/data";
 
 export const metadata: Metadata = { title: "강사 소개" };
 
 const principles = [
-  { title: "담임제", body: "한 반을 개강부터 시험까지 한 강사가 맡아 학생의 노트와 성적 흐름을 끝까지 봅니다." },
-  { title: "주간 강사 회의", body: "매주 금요일, 반별 진도와 클리닉 대상 학생을 강사진이 함께 점검합니다." },
-  { title: "학부모 소통", body: "월간 리포트 외에도 시험 전후로 담당 강사가 직접 연락드립니다." },
+  { icon: UserCheck, title: "담임제", body: "한 반을 개강부터 시험까지 한 강사가 맡아 학생의 노트와 성적 흐름을 끝까지 봅니다." },
+  { icon: CalendarCheck, title: "주간 강사 회의", body: "매주 금요일, 반별 진도와 클리닉 대상 학생을 강사진이 함께 점검합니다." },
+  { icon: MessageCircle, title: "학부모 소통", body: "월간 리포트 외에도 시험 전후로 담당 강사가 직접 연락드립니다." },
 ];
 
 export default function TeachersPage() {
@@ -27,12 +29,13 @@ export default function TeachersPage() {
       <section className="container-x py-16 md:py-24">
         <div className="space-y-6">
           {teachers.map((t, i) => (
-            <article
+            <Reveal
               key={t.name}
+              as="article"
               className="grid gap-8 rounded-[32px] border border-line p-5 md:grid-cols-[17rem_1fr] md:gap-12 md:p-6 md:pr-10"
             >
               <div className="max-w-[17rem]">
-                <TeacherMonogram teacher={t} index={i} />
+                <TeacherPhoto teacher={t} sizes="272px" priority={i < 2} />
               </div>
               <div className="flex flex-col py-2 md:py-4">
                 <p className="text-sm font-semibold text-blue">{t.role}</p>
@@ -68,7 +71,7 @@ export default function TeachersPage() {
                   </div>
                 </dl>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -79,9 +82,14 @@ export default function TeachersPage() {
             <SectionHead title="강사진은 이렇게 일합니다" description="강사 한 명의 실력보다, 같은 기준으로 모든 반을 운영하는 것이 더 중요하다고 생각합니다." />
             <ul className="mt-10 space-y-3">
               {principles.map((p) => (
-                <li key={p.title} className="rounded-[22px] bg-white p-6 shadow-soft">
-                  <p className="text-lg font-bold">{p.title}</p>
-                  <p className="mt-1.5 leading-relaxed text-muted">{p.body}</p>
+                <li key={p.title} className="flex gap-5 rounded-[22px] bg-white p-6 shadow-soft">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sky text-blue">
+                    <p.icon className="size-6" strokeWidth={1.8} />
+                  </span>
+                  <div>
+                    <p className="text-lg font-bold">{p.title}</p>
+                    <p className="mt-1 leading-relaxed text-muted">{p.body}</p>
+                  </div>
                 </li>
               ))}
             </ul>
