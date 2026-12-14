@@ -1,17 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookMarked,
-  BookOpen,
-  CalendarCheck,
-  ChartColumn,
-  Check,
-  GraduationCap,
-  NotebookPen,
-  Quote,
-  Target,
-} from "lucide-react";
+import { ArrowRight, Check, Quote } from "lucide-react";
 import { brand, courses, facilities, sampleReviews, strengths, teachers } from "@/lib/data";
 import { formatDate, getNotices } from "@/lib/notices";
 import Hero from "@/components/hero/Hero";
@@ -26,8 +15,6 @@ import { SectionHead } from "@/components/Section";
 
 export const revalidate = 60;
 
-const strengthIcons = { notebook: NotebookPen, calendar: CalendarCheck, chart: ChartColumn };
-const courseIcons = [BookOpen, BookMarked, Target, GraduationCap];
 
 export default async function Home() {
   const notices = (await getNotices()).slice(0, 4);
@@ -52,16 +39,12 @@ export default async function Home() {
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {strengths.map((s, i) => {
-            const Icon = strengthIcons[s.icon];
             return (
               <Reveal key={s.title} delay={i * 0.12} as="article">
                 <div className="group relative h-full overflow-hidden rounded-[28px] border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-lift">
-                  <span className="pointer-events-none absolute -right-6 -top-6 select-none text-[9rem] font-extrabold leading-none text-surface transition-colors group-hover:text-sky" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span className="relative grid size-16 place-items-center rounded-[20px] bg-ink text-white transition-colors group-hover:bg-blue">
-                    <Icon className="size-7" strokeWidth={1.8} />
-                  </span>
+                  <p className="tnum text-[4.5rem] font-extrabold leading-none tracking-tight text-sky transition-colors group-hover:text-blue" aria-hidden="true">
+                    0{i + 1}
+                  </p>
                   <p className="relative mt-8 text-sm font-semibold text-blue">{s.meta}</p>
                   <h3 className="relative mt-1.5 text-[1.4rem] font-bold tracking-tight">{s.title}</h3>
                   <p className="relative mt-3 leading-relaxed text-muted">{s.body}</p>
@@ -109,7 +92,7 @@ export default async function Home() {
       <section className="bg-surface py-20 md:py-28">
         <div className="container-x">
           <Reveal>
-            <SectionHead align="center" title="수업은 이렇게 흘러갑니다" description="모든 반이 같은 순서로, 한 번에 110분 수업합니다." />
+            <SectionHead title="수업은 이렇게 흘러갑니다" description="모든 반이 같은 순서로, 한 번에 110분 수업합니다." />
           </Reveal>
           <div className="mt-16">
             <FlowSteps />
@@ -132,22 +115,17 @@ export default async function Home() {
         </Reveal>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {courses.map((c, i) => {
-            const Icon = courseIcons[i];
             return (
               <Reveal key={c.id} delay={i * 0.08}>
                 <Link
                   href={`/classes#${c.id}`}
                   className="group flex h-full flex-col rounded-[24px] border border-line bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-lift"
                 >
-                  <div className="flex items-start justify-between">
-                    <span className="grid size-14 place-items-center rounded-2xl bg-sky text-blue transition-colors group-hover:bg-blue group-hover:text-white">
-                      <Icon className="size-7" strokeWidth={1.8} />
-                    </span>
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${c.level === "고등부" ? "bg-ink text-white" : "bg-surface text-muted"}`}>
-                      {c.grade}
-                    </span>
-                  </div>
-                  <h3 className="mt-7 text-xl font-bold tracking-tight">{c.title}</h3>
+                  <span className={`w-fit rounded-full px-2.5 py-1 text-xs font-semibold ${c.level === "고등부" ? "bg-ink text-white" : "bg-sky text-blue"}`}>
+                    {c.level}
+                  </span>
+                  <p className="tnum mt-6 text-[2rem] font-extrabold leading-none tracking-tight">{c.grade}</p>
+                  <h3 className="mt-3 text-xl font-bold tracking-tight">{c.title}</h3>
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{c.goal}</p>
                   <p className="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm">
                     <span className="tnum font-medium text-muted">{c.schedule}</span>

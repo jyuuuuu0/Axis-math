@@ -50,8 +50,8 @@ export default function Header() {
     <>
       <header
         ref={headerRef}
-        className={`sticky top-0 z-50 backdrop-blur-xl transition-colors duration-300 ${
-          dark ? "bg-ink text-white" : "bg-white/85 text-ink"
+        className={`sticky top-0 z-50 transition-colors duration-300 ${
+          dark ? "bg-transparent text-white" : "bg-white/85 text-ink backdrop-blur-xl"
         } ${scrolled || open ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}
       >
         <div className="container-x flex h-[72px] items-center justify-between">

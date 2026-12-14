@@ -6,11 +6,10 @@ import Faq from "@/components/Faq";
 import { SectionHead } from "@/components/Section";
 import { courses, photos } from "@/lib/data";
 import Reveal from "@/components/motion/Reveal";
-import { BookMarked, BookOpen, Clock, GraduationCap, Target } from "lucide-react";
+import { Clock } from "lucide-react";
 
 export const metadata: Metadata = { title: "수업 안내" };
 
-const courseIcons = [BookOpen, BookMarked, Target, GraduationCap];
 
 export default function ClassesPage() {
   return (
@@ -46,8 +45,7 @@ export default function ClassesPage() {
       {/* 커리큘럼 */}
       <section className="container-x py-14 md:py-20">
         <div className="space-y-6">
-          {courses.map((c, i) => {
-            const Icon = courseIcons[i];
+          {courses.map((c) => {
             return (
             <Reveal
               key={c.id}
@@ -55,14 +53,8 @@ export default function ClassesPage() {
               className="grid scroll-mt-28 overflow-hidden rounded-[32px] border border-line bg-white md:grid-cols-[0.62fr_1.38fr]"
             >
               <div id={c.id} className={`relative isolate flex min-h-52 flex-col justify-between overflow-hidden p-7 text-white ${c.level === "고등부" ? "bg-ink" : "bg-navy"}`}>
-                <Icon className="absolute -bottom-8 -right-8 -z-10 size-48 text-white/[0.07]" strokeWidth={1.2} />
                 <span className="w-fit rounded-full bg-white/12 px-3 py-1 text-xs font-semibold">{c.level}</span>
-                <div>
-                  <span className="grid size-14 place-items-center rounded-2xl bg-white/10 backdrop-blur">
-                    <Icon className="size-7" strokeWidth={1.8} />
-                  </span>
-                  <p className="tnum mt-5 text-3xl font-bold tracking-tight">{c.grade}</p>
-                </div>
+                <p className="tnum text-[2.6rem] font-extrabold leading-none tracking-tight">{c.grade}</p>
               </div>
               <div className="p-7 md:p-10">
                 <h2 className="text-[1.75rem] font-bold tracking-tight">{c.title}</h2>
